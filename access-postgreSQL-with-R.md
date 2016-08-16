@@ -12,10 +12,11 @@ User Name和Password处分别填写访问数据库用的用户名和密码。
 library(RODBC) 
 odbcDataSources()
 ```
-                 MS Access Database                       Excel Files 
- "Microsoft Access Driver (*.mdb)"  "Microsoft Excel Driver (*.xls)" 
-                       dBASE Files                     PostgreSQL35W 
- "Microsoft dBase Driver (*.dbf)"              "PostgreSQL Unicode" #查看可用的数据源。
+          MS Access Database                       Excel Files  
+ "Microsoft Access Driver (*.mdb)"  "Microsoft Excel Driver (*.xls)"   
+                       dBASE Files                     PostgreSQL35W   
+ "Microsoft dBase Driver (*.dbf)"              "PostgreSQL Unicode"  
+ #查看可用的数据源。
 发现PostgreSQL的数据源名称为“PostgreSQL35W”
 ```
 channel<-odbcConnect("PostgreSQL35W",uid = "postgres",pwd = "1124",case="postgresql")
@@ -24,8 +25,14 @@ b<-sqlFetch(channel,"orders")
 b 
 ```
    order_num order_date    cust_id
- 1     20005 2012-05-01 1000000001
- 2     20006 2012-01-12 1000000003
- 3     20007 2012-01-30 1000000004
- 4     20008 2012-02-03 1000000005
- 5     20009 2012-02-08 1000000001 close(channel)
+ 1     20005 2012-05-01 1000000001  
+
+ 2     20006 2012-01-12 1000000003  
+
+ 3     20007 2012-01-30 1000000004  
+
+ 4     20008 2012-02-03 1000000005  
+
+ 5     20009 2012-02-08 1000000001  
+``` close(channel)
+```
